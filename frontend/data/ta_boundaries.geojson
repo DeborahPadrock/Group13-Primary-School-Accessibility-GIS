@@ -1,0 +1,24 @@
+
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sample Traditional Authority"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [34.2800, -13.2400],
+            [34.3350, -13.2400],
+            [34.3350, -13.2850],
+            [34.2800, -13.2850],
+            [34.2800, -13.2400]
+          ]
+        ]
+      }
+    }
+  ]
+}

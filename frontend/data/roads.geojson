@@ -1,0 +1,37 @@
+
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sample Road 1",
+        "type": "road"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [34.2850, -13.2500],
+          [34.3015, -13.2543],
+          [34.3150, -13.2650],
+          [34.3300, -13.2750]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sample Footpath 1",
+        "type": "footpath"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [34.2900, -13.2680],
+          [34.3070, -13.2580],
+          [34.3220, -13.2700]
+        ]
+      }
+    }
+  ]
+}

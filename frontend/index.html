@@ -1,0 +1,410 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primary School Accessibility Web GIS</title>
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>School GIS</h2>
+            <p>Primary School Accessibility</p>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-workspace="dashboard">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#" class="nav-item" data-workspace="layers">
+                <span>▤</span> Map Layers
+            </a>
+
+            <a href="#" class="nav-item" data-workspace="analysis">
+                <span>⌕</span> Accessibility Analysis
+            </a>
+
+            <a href="#" class="nav-item" data-workspace="simulation">
+                <span>＋</span> School Simulation
+            </a>
+        </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="top-header">
+            <button id="sidebar-toggle" class="toggle-btn"
+                    type="button" aria-label="Toggle sidebar">☰</button>
+
+            <div class="header-title">
+                <h1 id="workspace-title">Dashboard</h1>
+                <p>Primary School Accessibility Web GIS</p>
+            </div>
+
+            <span class="district-label">Mchinji District, Malawi</span>
+
+            <button id="map-focus-btn" class="focus-btn"
+                    type="button">Focus Map</button>
+        </header>
+
+        <!-- DASHBOARD WORKSPACE -->
+        <section id="dashboard-workspace"
+                 class="workspace dashboard-workspace active">
+
+            <div class="workspace-heading">
+                <h2>System Overview</h2>
+                <p>Overview of primary schools and village accessibility.</p>
+            </div>
+
+            <div class="dashboard">
+                <div class="stat-card">
+                    <h3>Total Primary Schools</h3>
+                    <p id="total-schools">--</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Total Villages</h3>
+                    <p id="total-villages">--</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Underserved Villages</h3>
+                    <p id="underserved-villages">--</p>
+                </div>
+            </div>
+
+            <div class="dashboard-lower">
+
+                <section class="dashboard-panel distribution-panel">
+                    <h2>Village Accessibility Distribution</h2>
+                    <p class="panel-description">
+                        Classification based on straight-line distance
+                        to the nearest primary school.
+                    </p>
+
+                    <div class="distribution-item">
+                        <div class="distribution-heading">
+                            <span>Well-served (0–3 km)</span>
+                            <strong id="well-served-count">--</strong>
+                        </div>
+                        <div class="distribution-track">
+                            <div id="well-served-bar"
+                                 class="distribution-bar well-served-bar"></div>
+                        </div>
+                    </div>
+
+                    <div class="distribution-item">
+                        <div class="distribution-heading">
+                            <span>Moderately served (over 3–5 km)</span>
+                            <strong id="moderate-count">--</strong>
+                        </div>
+                        <div class="distribution-track">
+                            <div id="moderate-bar"
+                                 class="distribution-bar moderate-bar"></div>
+                        </div>
+                    </div>
+
+                    <div class="distribution-item">
+                        <div class="distribution-heading">
+                            <span>Underserved (over 5 km)</span>
+                            <strong id="underserved-count">--</strong>
+                        </div>
+                        <div class="distribution-track">
+                            <div id="underserved-bar"
+                                 class="distribution-bar underserved-bar"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="dashboard-panel overview-panel">
+                    <h2>About the Project</h2>
+                    <p>
+                        This Web GIS assesses the geographical accessibility
+                        of primary schools in Mchinji District, Malawi.
+                    </p>
+                    <p>
+                        It uses spatial data representing primary schools,
+                        villages, roads and Traditional Authority boundaries
+                        to identify communities that may experience greater
+                        distances when accessing primary education.
+                    </p>
+
+                    <h3>Accessibility Classification</h3>
+                    <ul class="classification-list">
+                        <li><span class="classification-dot green"></span>
+                            Well-served: 0–3 km
+                        </li>
+                        <li><span class="classification-dot yellow"></span>
+                            Moderately served: over 3–5 km
+                        </li>
+                        <li><span class="classification-dot red"></span>
+                            Underserved: over 5 km
+                        </li>
+                    </ul>
+
+                    <p class="method-note">
+                        <strong>Distance method:</strong> Euclidean
+                        straight-line distance. These results do not
+                        represent walking-network distances.
+                    </p>
+                </section>
+            </div>
+        </section>
+
+        <!-- MAP LAYERS WORKSPACE -->
+        <section id="layers-workspace" class="workspace">
+
+            <div class="workspace-heading">
+                <h2>Map Layers</h2>
+                <p>Explore the spatial distribution of schools, villages,
+                   roads and Traditional Authority boundaries.</p>
+            </div>
+
+            <div class="workspace-layout">
+                <div class="map-stage" id="layers-map-host">
+                    <div id="map"></div>
+                </div>
+
+                <aside class="workspace-side-panel">
+                    <section class="side-panel-section">
+                        <h2>Map Layers</h2>
+                        <p class="panel-description">
+                            Select the geographical features to display.
+                        </p>
+
+                        <label class="layer-option">
+                            <input type="checkbox" id="schools-layer" checked>
+                            <span>Primary Schools</span>
+                        </label>
+
+                        <label class="layer-option">
+                            <input type="checkbox" id="villages-layer" checked>
+                            <span>Villages</span>
+                        </label>
+
+                        <label class="layer-option">
+                            <input type="checkbox" id="ta-layer" checked>
+                            <span>Traditional Authority Boundaries</span>
+                        </label>
+                    </section>
+
+                    <section class="side-panel-section">
+                        <h3>Map Legend</h3>
+
+                            <div class="legend-item">
+                            <span class="legend-school-icon">
+                                <svg
+                                    width="11"
+                                    height="11"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <path
+                                        d="M3 10L12 3L21 10V21H3V10Z"
+                                        fill="white"
+                                    />
+                                    <path
+                                        d="M9 21V14H15V21"
+                                        fill="#2563eb"
+                                    />
+                                    <path
+                                        d="M7 11H9V13H7V11Z"
+                                        fill="#2563eb"
+                                    />
+                                    <path
+                                        d="M15 11H17V13H15V11Z"
+                                        fill="#2563eb"
+                                    />
+                                </svg>
+                            </span>
+                            <span>Primary Schools</span>
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-circle village"></span>
+                            <span>Villages</span>
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="legend-boundary"></span>
+                            <span>TA Boundaries</span>
+                        </div>
+                    </section>
+
+                    <section class="side-panel-section">
+                        <h3>Village Accessibility</h3>
+
+                        <div class="legend-item">
+                            <span class="accessibility-dot green"></span>
+                            <span>Well-served (0–3 km)</span>
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="accessibility-dot yellow"></span>
+                            <span>Moderately served (over 3–5 km)</span>
+                        </div>
+
+                        <div class="legend-item">
+                            <span class="accessibility-dot red"></span>
+                            <span>Underserved (over 5 km)</span>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ACCESSIBILITY ANALYSIS WORKSPACE -->
+        <section id="analysis-workspace" class="workspace">
+
+            <div class="workspace-heading">
+                <h2>Accessibility Analysis</h2>
+                <p>Select a village to examine its distance to the nearest
+                   primary school and its accessibility category.</p>
+            </div>
+
+            <div class="workspace-layout">
+                <div class="map-stage" id="analysis-map-host"></div>
+
+                <aside class="workspace-side-panel analysis-panel">
+                    <h2>Village Accessibility Analysis</h2>
+
+                    <div class="form-group">
+                        <label for="village-select">Select Village</label>
+                        <select id="village-select">
+                            <option value="">Loading villages...</option>
+                        </select>
+                    </div>
+
+                    <button id="analyse-btn" class="primary-button"
+                            type="button">
+                        Analyse Accessibility
+                    </button>
+
+                    <div id="analysis-results" class="analysis-results">
+                        <p>Select a village and run the analysis to view
+                           its accessibility results.</p>
+                    </div>
+
+                    <div id="village-result-details" hidden>
+                        <h3 id="result-village-name">Village Name</h3>
+
+                        <p>
+                            Nearest School:
+                            <strong id="nearest-school">--</strong>
+                        </p>
+
+                        <p>
+                            Straight-line Distance:
+                            <strong id="walking-distance">-- km</strong>
+                        </p>
+
+                        <p>
+                            Accessibility:
+                            <span id="accessibility-category">--</span>
+                        </p>
+                    </div>
+
+                    <div class="method-note">
+                        <strong>Note:</strong> The distance displayed is
+                        straight-line distance, not walking-network distance.
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- SCHOOL SIMULATION WORKSPACE -->
+        <section id="simulation-workspace" class="workspace">
+
+            <div class="workspace-heading">
+                <h2>School Simulation</h2>
+                <p>Test a proposed primary school location and examine
+                   its potential impact on village accessibility.</p>
+            </div>
+
+            <div class="workspace-layout">
+                <div class="map-stage" id="simulation-map-host"></div>
+
+                <aside class="workspace-side-panel simulation-controls">
+                    <h2>Proposed School Location</h2>
+
+                    <p>
+                        Select a location on the map to simulate the
+                        introduction of a new primary school.
+                    </p>
+
+                    <button id="start-placement-btn" class="primary-button"
+                            type="button">
+                        Select Location on Map
+                    </button>
+
+                    <button id="clear-location-btn" class="secondary-button"
+                            type="button">
+                        Clear Location
+                    </button>
+
+                    <div id="simulation-status" class="simulation-status">
+                        No proposed school location selected.
+                    </div>
+
+                    <button id="run-simulation-btn" class="primary-button"
+                            type="button" disabled>
+                        Run Impact Analysis
+                    </button>
+
+                    <div id="simulation-results" class="simulation-results"
+                         hidden>
+
+                        <h3>Impact Analysis Results</h3>
+
+                        <div class="result-summary">
+                            <div class="result-card">
+                                <span>Villages Evaluated</span>
+                                <strong id="villages-evaluated">--</strong>
+                            </div>
+
+                            <div class="result-card">
+                                <span>Villages Improved</span>
+                                <strong id="villages-improved">--</strong>
+                            </div>
+
+                            <div class="result-card">
+                                <span>Average Distance Before</span>
+                                <strong id="average-before">--</strong>
+                            </div>
+
+                            <div class="result-card">
+                                <span>Average Distance After</span>
+                                <strong id="average-after">--</strong>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script src="js/map.js"></script>
+<script src="js/layers.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/simulation.js"></script>
+<script src="js/navigation.js"></script>
+
+</body>
+</html>

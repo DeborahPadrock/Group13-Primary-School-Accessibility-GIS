@@ -1,0 +1,26 @@
+
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sample Primary School A"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [34.3015, -13.2543]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sample Primary School B"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [34.3150, -13.2650]
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sample Village A"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [34.3070, -13.2580]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sample Village B"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [34.3220, -13.2700]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Sample Village C"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [34.2900, -13.2680]
+      }
+    }
+  ]
+}
